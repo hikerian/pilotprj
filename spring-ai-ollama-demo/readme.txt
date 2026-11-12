@@ -38,3 +38,9 @@ MariaDB [(none)]> show databases;
 10 rows in set (0.001 sec)
 
 
+◎ exaone3.5
+: thinking을 지원하지 않는다는 에러가 발생함
+ollama pull exaone3.5:latest
+set OLLAMA_HOST=:11434
+ollama run exaone3.5:7.8b
+
