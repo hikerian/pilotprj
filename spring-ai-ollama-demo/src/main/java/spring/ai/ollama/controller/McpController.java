@@ -102,6 +102,7 @@ public class McpController {
 				return this.mcpService.boomBarrier("image/webp", image);
 			} else {
 				// ollama의 버그 - https://github.com/ollama/ollama/issues/16532
+				// qwen3.5:4b에서는 정상동작함!! gemma4의 버그인 듯
 				return this.mcpService.boomBarrier("image/jpeg", image);
 			}
 			
