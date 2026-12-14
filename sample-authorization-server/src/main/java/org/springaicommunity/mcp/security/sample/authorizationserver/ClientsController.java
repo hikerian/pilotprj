@@ -10,6 +10,7 @@ import org.springframework.util.ReflectionUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+
 @RestController
 class ClientsController {
 
@@ -23,8 +24,8 @@ class ClientsController {
 	public Collection<RegisteredClient> clients() {
 		var clientId = ReflectionUtils.findField(InMemoryRegisteredClientRepository.class, "clientIdRegistrationMap");
 		ReflectionUtils.makeAccessible(clientId);
-		Map<String, RegisteredClient> clients = (Map<String, RegisteredClient>) ReflectionUtils.getField(clientId,
-				registeredClientRepository);
+		Map<String, RegisteredClient> clients = (Map<String, RegisteredClient>) ReflectionUtils.getField(clientId, this.registeredClientRepository);
+		
 		return clients.values();
 	}
 
