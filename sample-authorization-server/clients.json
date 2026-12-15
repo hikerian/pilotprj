@@ -1,0 +1,140 @@
+[
+	{
+		"authorizationGrantTypes": [
+			{
+				"value": "client_credentials"
+			},
+			{
+				"value": "authorization_code"
+			}
+		],
+		"clientAuthenticationMethods": [
+			{
+				"value": "client_secret_post"
+			},
+			{
+				"value": "none"
+			},
+			{
+				"value": "client_secret_basic"
+			}
+		],
+		"clientId": "default-client",
+		"clientIdIssuedAt": null,
+		"clientName": "default-client",
+		"clientSecret": "{noop}default-secret",
+		"clientSecretExpiresAt": null,
+		"clientSettings": {
+			"jwkSetUrl": null,
+			"requireAuthorizationConsent": false,
+			"requireProofKey": true,
+			"settings": {
+				"settings.client.require-proof-key": true,
+				"settings.client.require-authorization-consent": false
+			},
+			"tokenEndpointAuthenticationSigningAlgorithm": null,
+			"x509CertificateSubjectDN": null
+		},
+		"id": "default-client",
+		"postLogoutRedirectUris": [],
+		"redirectUris": [
+			"http://127.0.0.1:8080/authorize/oauth2/code/authserver",
+			"http://127.0.0.1:8080/login/oauth2/code/authserver",
+			"https://claude.ai/api/mcp/auth_callback",
+			"http://127.0.0.1:8081/authorize/oauth2/code/authserver",
+			"http://localhost:6274/oauth/callback",
+			"http://localhost:8080/login/oauth2/code/authserver",
+			"http://localhost:8081/authorize/oauth2/code/authserver",
+			"http://localhost:8080/authorize/oauth2/code/authserver"
+		],
+		"scopes": [
+			"openid",
+			"profile"
+		],
+		"tokenSettings": {
+			"accessTokenFormat": {
+				"value": "self-contained"
+			},
+			"accessTokenTimeToLive": "PT1H",
+			"authorizationCodeTimeToLive": "PT5M",
+			"deviceCodeTimeToLive": "PT5M",
+			"idTokenSignatureAlgorithm": "RS256",
+			"refreshTokenTimeToLive": "PT1H",
+			"reuseRefreshTokens": true,
+			"settings": {
+				"settings.token.reuse-refresh-tokens": true,
+				"settings.token.x509-certificate-bound-access-tokens": false,
+				"settings.token.id-token-signature-algorithm": "RS256",
+				"settings.token.access-token-time-to-live": "PT1H",
+				"settings.token.access-token-format": {
+					"value": "self-contained"
+				},
+				"settings.token.refresh-token-time-to-live": "PT1H",
+				"settings.token.authorization-code-time-to-live": "PT5M",
+				"settings.token.device-code-time-to-live": "PT5M"
+			},
+			"x509CertificateBoundAccessTokens": false
+		}
+	},
+	{
+		"authorizationGrantTypes": [
+			{
+				"value": "refresh_token"
+			},
+			{
+				"value": "authorization_code"
+			}
+		],
+		"clientAuthenticationMethods": [
+			{
+				"value": "client_secret_basic"
+			}
+		],
+		"clientId": "e79qxgCFWwuwy16qaGzdiZt9T8621I6I2nWfh5RHcH8",
+		"clientIdIssuedAt": "2026-12-15T08:55:13.634250600Z",
+		"clientName": "545bc85c-6a12-44e8-bc7c-dfe421aa6a86",
+		"clientSecret": "{bcrypt}$2a$10$R7VlQfwm6YFrFtuXGohNXuwDPKUXxYHdl7H3mTN2UvC0nguqBUovu",
+		"clientSecretExpiresAt": null,
+		"clientSettings": {
+			"jwkSetUrl": null,
+			"requireAuthorizationConsent": true,
+			"requireProofKey": true,
+			"settings": {
+				"settings.client.require-proof-key": true,
+				"settings.client.require-authorization-consent": true
+			},
+			"tokenEndpointAuthenticationSigningAlgorithm": null,
+			"x509CertificateSubjectDN": null
+		},
+		"id": "545bc85c-6a12-44e8-bc7c-dfe421aa6a86",
+		"postLogoutRedirectUris": [],
+		"redirectUris": [
+			"http://localhost:8080/authorize/oauth2/code/mcp-local-server"
+		],
+		"scopes": [],
+		"tokenSettings": {
+			"accessTokenFormat": {
+				"value": "self-contained"
+			},
+			"accessTokenTimeToLive": "PT5M",
+			"authorizationCodeTimeToLive": "PT5M",
+			"deviceCodeTimeToLive": "PT5M",
+			"idTokenSignatureAlgorithm": "RS256",
+			"refreshTokenTimeToLive": "PT1H",
+			"reuseRefreshTokens": true,
+			"settings": {
+				"settings.token.reuse-refresh-tokens": true,
+				"settings.token.x509-certificate-bound-access-tokens": false,
+				"settings.token.id-token-signature-algorithm": "RS256",
+				"settings.token.access-token-time-to-live": "PT5M",
+				"settings.token.access-token-format": {
+					"value": "self-contained"
+				},
+				"settings.token.refresh-token-time-to-live": "PT1H",
+				"settings.token.authorization-code-time-to-live": "PT5M",
+				"settings.token.device-code-time-to-live": "PT5M"
+			},
+			"x509CertificateBoundAccessTokens": false
+		}
+	}
+]

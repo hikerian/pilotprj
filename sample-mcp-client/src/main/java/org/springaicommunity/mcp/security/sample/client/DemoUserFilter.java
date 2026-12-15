@@ -33,6 +33,7 @@ import org.springframework.security.web.context.HttpSessionSecurityContextReposi
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+
 /**
  * FOR DEMOS ONLY. Logs each visitor in as a new user, with a random name, so that MCP
  * clients obtain tokens without the user logging in. MCP clients do not obtain tokens for
@@ -52,15 +53,14 @@ class DemoUserFilter extends OncePerRequestFilter {
 
 	private static final String ANONYMOUS_PARAMETER = "anonymous";
 
-	private final SecurityContextHolderStrategy securityContextHolderStrategy = SecurityContextHolder
-		.getContextHolderStrategy();
+	private final SecurityContextHolderStrategy securityContextHolderStrategy = SecurityContextHolder.getContextHolderStrategy();
 
 	private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
+	
 	@Override
-	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
-			throws ServletException, IOException {
-		if ("true".equals(request.getParameter(ANONYMOUS_PARAMETER))) {
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
+		if ("true".equals(request.getParameter(DemoUserFilter.ANONYMOUS_PARAMETER))) {
 			// Not saved: only this request is anonymous
 			this.securityContextHolderStrategy.clearContext();
 		}

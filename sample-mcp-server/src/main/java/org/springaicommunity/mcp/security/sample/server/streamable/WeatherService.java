@@ -18,20 +18,25 @@ package org.springaicommunity.mcp.security.sample.server.streamable;
 
 import java.time.LocalDateTime;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+
 /**
  * @author Christian Tzolov
  */
 @Service
 public class WeatherService {
+	private final Logger log = LoggerFactory.getLogger(WeatherService.class);
 
 	private final RestClient restClient;
 
+	
 	public WeatherService() {
 		this.restClient = RestClient.create();
 	}
@@ -40,15 +45,17 @@ public class WeatherService {
 	 * The response format from the Open-Meteo API
 	 */
 	public record WeatherResponse(Current current) {
-		public record Current(LocalDateTime time, int interval, double temperature_2m) {
-		}
+		public record Current(LocalDateTime time, int interval, double temperature_2m) { }
 	}
 
 	@McpTool(name = "current-temperature",
 			description = "Get the current temperature (in celsius) for a specific location")
 	public WeatherResponse getTemperature(@ToolParam(description = "The location latitude") double latitude,
 			@ToolParam(description = "The location longitude") double longitude) {
-		return restClient.get()
+		
+		this.log.debug("getTemperature(latitude: {}, longitude: {}", latitude, longitude);
+		
+		return this.restClient.get()
 			.uri("https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m",
 					latitude, longitude)
 			.retrieve()
@@ -59,5 +66,15 @@ public class WeatherService {
 	public String greet() {
 		return "Hello, %s!".formatted(SecurityContextHolder.getContext().getAuthentication().getName());
 	}
+
+
+
+
+
+
+
+
+
+
 
 }

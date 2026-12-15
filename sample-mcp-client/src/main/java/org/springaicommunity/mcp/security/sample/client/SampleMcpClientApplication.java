@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.springaicommunity.mcp.security.sample.client;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 
 /**
  * Sample MCP client application demonstrating OAuth2-secured access.
@@ -26,6 +26,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 public class SampleMcpClientApplication {
+
 
 	public static void main(String[] args) {
 		SpringApplication.run(SampleMcpClientApplication.class, args);

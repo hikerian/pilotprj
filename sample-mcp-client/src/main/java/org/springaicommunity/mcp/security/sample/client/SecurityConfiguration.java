@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.springaicommunity.mcp.security.sample.client;
 
 import org.springaicommunity.mcp.security.client.sync.config.McpClientOAuth2Configurer;
@@ -26,6 +25,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+
 
 /**
  * @author Daniel Garnier-Moiroux

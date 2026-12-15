@@ -17,8 +17,8 @@
 package org.springaicommunity.mcp.security.sample.server.streamable;
 
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 
 /**
  * @author Daniel Garnier-Moiroux

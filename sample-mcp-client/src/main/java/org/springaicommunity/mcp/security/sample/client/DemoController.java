@@ -13,26 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.springaicommunity.mcp.security.sample.client;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import io.modelcontextprotocol.client.McpSyncClient;
-import io.modelcontextprotocol.spec.McpSchema;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.modelcontextprotocol.client.McpSyncClient;
+import io.modelcontextprotocol.spec.McpSchema;
+
+
 /**
  * @author Daniel Garnier-Moiroux
  */
 @RestController
 class DemoController {
+	private final Logger log = LoggerFactory.getLogger(DemoController.class);
 
 	private final SyncMcpToolCallbackProvider mcpToolCallbacks;
 
@@ -40,6 +43,7 @@ class DemoController {
 
 	private final ChatClient chatClient;
 
+	
 	DemoController(ChatClient.Builder chatClientBuilder, List<McpSyncClient> clients) {
 		this.chatClient = chatClientBuilder.build();
 		this.mcpToolCallbacks = SyncMcpToolCallbackProvider.builder().mcpClients(clients).build();
@@ -48,6 +52,8 @@ class DemoController {
 
 	@GetMapping("/")
 	String index(String query) {
+		this.log.debug("index(query: {})", query);
+		
 		var currentWeatherBlock = "";
 		if (StringUtils.hasText(query)) {
 			var chatResponse = chatClient
