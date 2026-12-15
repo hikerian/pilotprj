@@ -17,12 +17,16 @@
 package org.springaicommunity.mcp.security.sample.server.streamable;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -55,6 +59,9 @@ public class WeatherService {
 		
 		this.log.debug("getTemperature(latitude: {}, longitude: {}", latitude, longitude);
 		
+		this.verifyJwtToken();
+		
+		
 		return this.restClient.get()
 			.uri("https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m",
 					latitude, longitude)
@@ -65,6 +72,29 @@ public class WeatherService {
 	@McpTool(name = "greet", description = "Greet the current user, by name, based on their authentication")
 	public String greet() {
 		return "Hello, %s!".formatted(SecurityContextHolder.getContext().getAuthentication().getName());
+	}
+	
+	private void verifyJwtToken() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		
+		this.log.debug("verifyJwtToken: Authentication: {}", authentication);
+		
+		if(authentication instanceof JwtAuthenticationToken jwtAuth) {
+			Jwt jwt = jwtAuth.getToken();
+			
+			Map<String, Object> map =  Map.of(
+					"subject", jwt.getSubject()
+					, "issuer", jwt.getIssuer()
+					, "expiresAt", jwt.getExpiresAt()
+					, "claims", jwt.getClaims()
+					, "tokenValue", jwt.getTokenValue()
+			);
+			
+			this.log.debug("Jwt: {}", map);
+		}
+		
+		
+		
 	}
 
 

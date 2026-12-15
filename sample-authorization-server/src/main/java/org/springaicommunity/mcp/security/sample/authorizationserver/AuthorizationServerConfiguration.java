@@ -23,6 +23,11 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
+import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -59,6 +64,24 @@ class AuthorizationServerConfiguration {
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
 		return source;
+	}
+	
+	@Bean
+	OAuth2TokenCustomizer<JwtEncodingContext> jwtTokenCustomizer() {
+		return context -> {
+			if(OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())) {
+				Authentication principal = context.getPrincipal();
+				
+				List<String> roles = principal.getAuthorities().stream()
+						.map(GrantedAuthority::getAuthority)
+						.toList();
+				
+				context.getClaims().claims(claims -> {
+					claims.put("roles", roles);
+					claims.put("grant_type", context.getAuthorizationGrantType().getValue());
+				});
+			}
+		};
 	}
 
 }
