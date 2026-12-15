@@ -1,6 +1,5 @@
 package org.springaicommunity.mcp.security.sample.authorizationserver;
 
-import java.util.Base64;
 import java.util.Collection;
 import java.util.Map;
 
