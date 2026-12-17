@@ -17,6 +17,9 @@ package org.springaicommunity.mcp.security.sample.authorizationserver;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springaicommunity.mcp.security.sample.authorizationserver.filter.RequestMonitoringFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -28,6 +31,9 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import org.springframework.security.web.session.DisableEncodeUrlFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -39,6 +45,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 @EnableWebSecurity
 class AuthorizationServerConfiguration {
+	private final Logger log = LoggerFactory.getLogger(AuthorizationServerConfiguration.class);
 
 	/**
 	 * This customizes default security so that we can access the MCP Server with the MCP
@@ -51,6 +58,9 @@ class AuthorizationServerConfiguration {
 		return http -> {
 			http.csrf(CsrfConfigurer::disable);
 			http.cors(cors -> cors.configurationSource(corsConfigurationSource()));
+			
+			this.log.debug("@@@@@@@@@@@@@@@@@@@@@@@@ mcpInspectorCustomizations");
+			http.addFilterBefore(new RequestMonitoringFilter(), DisableEncodeUrlFilter.class);
 		};
 	}
 
@@ -83,5 +93,15 @@ class AuthorizationServerConfiguration {
 			}
 		};
 	}
+	
+	////////////////////////////////// Customize ///////////////////////////////////////
+	//	@Bean
+	//	SecurityFilterChain securityFilterChain(HttpSecurity http, RequestMonitoringFilter requestMonitoringFilter) throws Exception {
+	//		this.log.debug("@@@@@@@@@@@@@@@@@@@@@@@@ securityFilterChain");
+	//		
+	//		http.addFilterBefore(requestMonitoringFilter, AuthorizationFilter.class);
+	//		
+	//		return http.build();
+	//	}
 
 }

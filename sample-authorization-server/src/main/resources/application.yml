@@ -53,5 +53,5 @@ logging:
   level:
     root: INFO
     org.springaicommunity.mcp: DEBUG
-    org.springframework.security: TRACE
+    org.springframework.security: INFO
     org.springaicommunity.mcp.security.sample.authorizationserver: DEBUG
