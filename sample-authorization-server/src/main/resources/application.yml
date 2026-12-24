@@ -30,6 +30,8 @@ spring:
               scopes:
                 - openid
                 - profile
+                - mcp-read
+                - mcp-write
               redirect-uris:
                 - "http://127.0.0.1:8080/authorize/oauth2/code/authserver"
                 - "http://localhost:8080/authorize/oauth2/code/authserver"
@@ -53,5 +55,5 @@ logging:
   level:
     root: INFO
     org.springaicommunity.mcp: DEBUG
-    org.springframework.security: INFO
+    org.springframework.security: DEBUG
     org.springaicommunity.mcp.security.sample.authorizationserver: DEBUG

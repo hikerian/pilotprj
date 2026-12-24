@@ -44,9 +44,14 @@ class DemoController {
 	private final ChatClient chatClient;
 
 	
-	DemoController(ChatClient.Builder chatClientBuilder, List<McpSyncClient> clients) {
+	DemoController(ChatClient.Builder chatClientBuilder, List<McpSyncClient> clients, CustomMcpToolFilter customMcpToolFilter) {
 		this.chatClient = chatClientBuilder.build();
-		this.mcpToolCallbacks = SyncMcpToolCallbackProvider.builder().mcpClients(clients).build();
+		
+		this.mcpToolCallbacks = SyncMcpToolCallbackProvider.builder()
+				.mcpClients(clients)
+				.toolFilter(customMcpToolFilter)
+				.build();
+		
 		this.clients = clients;
 	}
 
